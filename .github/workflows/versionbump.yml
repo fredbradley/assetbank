@@ -54,6 +54,17 @@ jobs:
           default_bump: patch
           tag_prefix: v
 
+      # The release action fetches tags with plain git. The repository is private and the checkout kept no
+      # credentials, so give git the job's own token for that step only, and take it away again afterwards.
+      - name: Let git read the repository's tags
+        if: steps.existing.outputs.tagged == 'false'
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          auth=$(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)
+          echo "::add-mask::$auth"
+          git config --local http.https://github.com/.extraheader "AUTHORIZATION: basic $auth"
+
       - name: Create GitHub Release
         if: steps.existing.outputs.tagged == 'false'
         uses: fregante/release-with-changelog@779fd5e658f82e5b11b1c0a352a6838d3bd8f67f # v3
@@ -66,3 +77,7 @@ jobs:
             {commits}
 
             Compare: {range}
+
+      - name: Remove git's credentials
+        if: always()
+        run: git config --local --unset-all http.https://github.com/.extraheader || true
