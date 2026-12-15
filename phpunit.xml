@@ -10,6 +10,10 @@
             <directory suffix="Test.php">./tests/Feature</directory>
             <directory suffix="Test.php">./tests/Spec</directory>
         </testsuite>
+        <!-- Read-only calls to a real Asset Bank, from .env. Not run by default: composer test:live -->
+        <testsuite name="Live">
+            <directory suffix="Test.php">./tests/Live</directory>
+        </testsuite>
     </testsuites>
     <php>
         <ini name="memory_limit" value="512M"/>

@@ -490,6 +490,22 @@ The suite fakes both Asset Banks with Saloon's `MockClient`, so nothing reaches 
 class to the API it belongs to and checks its method, path, body and model, and checks that every request is in
 ENDPOINTS.md. `composer analyse` runs PHPStan, and `composer format` runs Pint.
 
+### Live smoke test
+
+To check the package against a real Asset Bank, copy `.env.example` to `.env` (git ignores it), fill in
+`ASSETBANK_CLOUD_URL` with `ASSETBANK_CLIENT_ID` and `ASSETBANK_CLIENT_SECRET` (or `ASSETBANK_CLOUD_AUTH=ip`), and/or
+`ASSETBANK_LEGACY_URL`, then run:
+
+```bash
+composer test:live
+```
+
+It only reads: the API root, the user requests act as, an asset search of five results (narrowed by
+`ASSETBANK_SMOKE_KEYWORDS` if set), three attributes and, on legacy, the list of users. Nothing is created, changed or
+deleted, and it prints no names or asset details. A kind of Asset Bank with no address in `.env` is skipped, as is the
+cloud when `ASSETBANK_CLOUD_AUTH` is `authorization_code`, because that needs a user to sign in. `composer test` and CI
+never run it.
+
 The vendor documentation the package was written from is in [docs/](docs): the legacy API's PDF and a snapshot of the
 cloud's Postman collection.
 

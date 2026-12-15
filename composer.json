@@ -64,6 +64,7 @@
         "post-update-cmd": "@hooks",
         "hooks": "php -r \"is_dir('.git') && exec('git config core.hooksPath .githooks');\"",
         "test": "pest",
+        "test:live": "pest --testsuite=Live",
         "analyse": "phpstan analyse --memory-limit=1G",
         "format": "pint",
         "format:check": "pint --test"
